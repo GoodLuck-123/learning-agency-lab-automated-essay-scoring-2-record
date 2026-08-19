@@ -24,11 +24,11 @@ def build_tokenizer() -> DebertaV2Tokenizer:
 
 
 def tokenize(tokenizer: DebertaV2Tokenizer, texts: list[str]) -> dict:
-    """Tokenize a list of essay texts."""
+    """Tokenize a list of essay texts (dynamic padding done by the collator)."""
     return tokenizer(
         texts,
         truncation=True,
-        padding="max_length",
+        padding=False,
         max_length=config.MAX_LENGTH,
         return_tensors=None,
     )
