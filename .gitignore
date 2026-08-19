@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# virtual env
+.venv/
+
+# data & artifacts
+*.csv
+data/
+submissions/
+models/
+*.pt
+*.bin
+*.safetensors
+
+# aicodinggym problem dir (own repo + CLI internals, kept intact for submit)
+learning-agency-lab-automated-essay-scoring-2/
+
+# misc
+.DS_Store
