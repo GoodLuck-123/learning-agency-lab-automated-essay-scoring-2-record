@@ -101,6 +101,7 @@ def main():
             report_to=[],
             bf16=args.bf16,
             gradient_checkpointing=args.grad_ckpt,
+            gradient_checkpointing_kwargs={"use_reentrant": False},
             seed=fold_seed,
         )
         trainer = Trainer(
