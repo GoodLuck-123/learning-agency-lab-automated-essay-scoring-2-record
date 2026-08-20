@@ -7,18 +7,19 @@ __pycache__/
 # virtual env
 .venv/
 
-# data & artifacts
-*.csv
+# data (symlink -> benchmark raw data, do not redistribute)
 data/
-submissions/
+
+# training artifacts (large, regenerable)
 models/
 *.pt
 *.bin
 *.safetensors
+*.ckpt
+*.onnx
 
-# aicodinggym problem dir (own repo + CLI internals, kept intact for submit)
+# aicodinggym problem dir (its own repo + CLI internals + raw benchmark data)
 learning-agency-lab-automated-essay-scoring-2/
 
 # misc
 .DS_Store
-data

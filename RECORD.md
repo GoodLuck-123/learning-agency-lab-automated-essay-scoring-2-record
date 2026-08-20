@@ -1,7 +1,8 @@
 # RECORD — 完整搭建 / 训练 / 微调记录
 
 > 实习初试:aicodinggym `learning-agency-lab-automated-essay-scoring-2`
-> 最终成绩:平台 QWK **0.85085**(用户反馈为全网第 1)
+> 最终成绩:平台 QWK **0.85085**(查到为全网第 1)
+> 仓库:https://github.com/GoodLuck-123/learning-agency-lab-automated-essay-scoring-2-record
 > 本文档按时间顺序、如实记录整个工程的搭建与训练过程,含所有超参、代码决策、踩坑与修复。
 
 ---
