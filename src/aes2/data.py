@@ -12,24 +12,26 @@ def load_csv(path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def build_tokenizer() -> DebertaV2Tokenizer:
+def build_tokenizer(model_name: str = config.MODEL_NAME) -> DebertaV2Tokenizer:
     """Tokenizer with newline / double-space added as special tokens.
 
     Uses the slow tokenizer explicitly: the HF repo ships no tokenizer.json, and
     AutoTokenizer falls back to the (broken) fast path via tokenizer_config.json.
     """
-    tok = DebertaV2Tokenizer.from_pretrained(config.MODEL_NAME)
+    tok = DebertaV2Tokenizer.from_pretrained(model_name)
     tok.add_special_tokens({"additional_special_tokens": list(config.EXTRA_TOKENS)})
     return tok
 
 
-def tokenize(tokenizer: DebertaV2Tokenizer, texts: list[str]) -> dict:
+def tokenize(
+    tokenizer: DebertaV2Tokenizer, texts: list[str], max_length: int = config.MAX_LENGTH
+) -> dict:
     """Tokenize a list of essay texts (dynamic padding done by the collator)."""
     return tokenizer(
         texts,
         truncation=True,
         padding=False,
-        max_length=config.MAX_LENGTH,
+        max_length=max_length,
         return_tensors=None,
     )
 
