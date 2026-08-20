@@ -52,15 +52,14 @@
 
 ## 里程碑
 
-- [ ] **M0 环境骨架**:装 uv → `pyproject.toml`(torch cu128)→ 目录骨架 → git init + 首 commit;
+- [x] **M0 环境骨架**:装 uv → `pyproject.toml`(torch cu128)→ 目录骨架 → git init + 首 commit;
   验收 `torch.cuda.is_available() == True`。
-- [ ] **M1 基线跑通**:`src/` 实现 读数据→5-fold→deberta-v3-base 回归(MSE,dropout=0,`\n` token)
+- [x] **M1 基线跑通**:`src/` 实现 读数据→5-fold→deberta-v3-base 回归(MSE,dropout=0,`\n` token)
   → OOF QWK → 预测 test → `submissions/v1.csv`。
-- [ ] **M2 首提基准**:`aicodinggym mle submit … -F submissions/v1.csv`,确认 `--workspace-dir` 解析,
+- [x] **M2 首提基准**:`aicodinggym mle submit … -F submissions/v1.csv`,确认 `--workspace-dir` 解析,
   拿到平台分数与初始排名。
-- [ ] **M3 迭代冲榜**(按已验证收益排序):① OOF 阈值优化 ② seed 平均 ③ ordinal loss
-  ④ 数据新旧构成验证(Persuade 语料匹配)→ 决定是否 two-stage ⑤ base/large 集成。
-- [ ] **M4 收尾**:选最高分版本次终提交 → 整理 README → commit → 报告排名。
+- [x] **M3 迭代冲榜**:OOF 阈值优化 → seed 平均(3 seed)→ base/large 集成 → 最终 0.85085。
+- [x] **M4 收尾**:选最高分版本次终提交 → 整理 README/RESULT.md → commit → 报告排名。
 
 ## 待验证 / 风险
 
