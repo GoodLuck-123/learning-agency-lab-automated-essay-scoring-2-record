@@ -57,6 +57,7 @@ def main():
     p.add_argument("--bf16", action="store_true")
     p.add_argument("--grad-ckpt", action="store_true")
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--only-fold", type=int, default=None, help="retrain a single fold, patching existing artifacts")
     args = p.parse_args()
 
     config.MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -74,10 +75,19 @@ def main():
 
     # Fixed fold split (independent of --seed) so runs share OOF positions.
     skf = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=config.SEED)
-    oof_preds = np.zeros(len(train))
-    test_preds = np.zeros((args.folds, len(test)))
+    splits = list(skf.split(texts, labels))
 
-    for fold, (tr_idx, va_idx) in enumerate(skf.split(texts, labels)):
+    if args.only_fold is not None:
+        oof_preds = np.load(config.MODELS_DIR / f"oof_preds_{args.tag}.npy")
+        test_preds = np.load(config.MODELS_DIR / f"test_preds_{args.tag}.npy")
+        run_folds = [args.only_fold]
+    else:
+        oof_preds = np.zeros(len(train))
+        test_preds = np.zeros((args.folds, len(test)))
+        run_folds = range(args.folds)
+
+    for fold in run_folds:
+        tr_idx, va_idx = splits[fold]
         fold_seed = args.seed + fold * 100
         set_seed(fold_seed)
 
