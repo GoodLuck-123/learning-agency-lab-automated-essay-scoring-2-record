@@ -8,7 +8,7 @@ __pycache__/
 .venv/
 
 # data (symlink -> benchmark raw data, do not redistribute)
-data/
+data
 
 # training artifacts (large, regenerable)
 models/
